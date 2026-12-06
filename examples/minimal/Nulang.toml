@@ -1,0 +1,11 @@
+[package]
+name = "web-minimal"
+version = "0.1.0"
+entry = "src/main.nula"
+
+[dependencies]
+nulang-web = { path = "../../packages/nulang-web" }
+
+[web]
+static_dir = "static"
+output_dir = "dist"
