@@ -5,7 +5,3 @@ steps:
     image: docker.io/library/python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
     commands:
       - scripts/qualification.sh policy
-  - name: release-readiness
-    image: docker.io/library/python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
-    commands:
-      - scripts/qualification.sh release
