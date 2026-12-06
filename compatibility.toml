@@ -19,3 +19,13 @@ production_ready = false
 released_core_qualified = false
 registry_installation_qualified = false
 dynamic_http_qualified = false
+portable_lockfiles_qualified = false
+auth_session_csrf_qualified = false
+independent_review_qualified = false
+ci_exact_head_qualified = false
+
+[released_core_probe]
+tag = "v0.1.2"
+commit = "6163f1d12e35179e2f2740087683a3f8cda129d5"
+linux_x86_64_archive_sha256 = "547ac68fb035d6ae1cbad05451e92cf697bbfba6aa739a5ef654d8cc2347a588"
+status = "incompatible"
