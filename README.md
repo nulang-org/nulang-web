@@ -25,3 +25,7 @@ The generated site is in `dist/`. Package resolution uses a relative local depen
 ## License
 
 Apache-2.0, consistent with Nulang Core.
+
+## Release policy
+
+See [continuation evidence](docs/CONTINUATION.md). Run `scripts/qualification.sh policy` for readiness-policy tests; `scripts/qualification.sh smoke` requires the actual compiler and matching stdlib. `scripts/qualification.sh release` fails closed until all qualification prerequisites are declared and compiler checks pass. Independent evidence, review and trusted CI are still mandatory.

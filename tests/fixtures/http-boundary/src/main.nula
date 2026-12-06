@@ -1,0 +1,8 @@
+import stdlib::web::types
+import stdlib::web::html
+fn home() -> Html { text("local fixture") }
+fn mutate() -> Html { text("mutation handler reached") }
+app "fixture" {
+    route "GET" "/" -> home
+    route "POST" "/mutate" -> mutate
+}
