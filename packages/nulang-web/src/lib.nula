@@ -1,0 +1,10 @@
+import stdlib::web::types
+import stdlib::web::html
+
+// A static-first document helper. All user-provided strings become text nodes.
+pub fn web_page(page_title: String, message: String) -> Html {
+    document(
+        head([title(page_title)]),
+        body([el("main", [], [el("p", [], [text(message)])])])
+    )
+}

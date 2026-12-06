@@ -1,0 +1,21 @@
+schema_version = 1
+framework_version = "0.1.0-alpha.1"
+status = "experimental-unreleased"
+
+[core]
+repository = "https://github.com/nulang-org/nulang"
+observed_main = "2f72f2c31e823a6785bb52fceeadfd6ff43e2cc3"
+# An existing candidate compiler is smoke-tested, not a supported release.
+smoke_candidate_commit = "85d7bef129281b1b6b64032f3fa469b18d55bef9"
+smoke_candidate_tree = "1813715b24bd84c49d64bd08c2bb0c5aef3f4bcb"
+smoke_candidate_binary_sha256 = "4a609f26dfa0eef6f926cb56bb71947550abb508b9abf0946ad8c5c1a3ff8829"
+smoke_candidate_stdlib_tree = "63c3706795651925f7c792247c454e62db62a990"
+web_contract_ir = 1
+ui_document_protocol = "nulang-ui/1"
+ui_message_protocol = "nulang-ui-msg/1"
+
+[qualification]
+production_ready = false
+released_core_qualified = false
+registry_installation_qualified = false
+dynamic_http_qualified = false

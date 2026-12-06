@@ -1,0 +1,10 @@
+import stdlib::web::types
+import @nulang/web
+
+fn home() -> Html {
+    web_page("Nulang <Web>", "Hello <world> & friends")
+}
+
+app "minimal" {
+    route "GET" "/" -> home
+}
