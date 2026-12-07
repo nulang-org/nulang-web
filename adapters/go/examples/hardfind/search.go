@@ -2,11 +2,18 @@
 package hardfind
 
 import (
+	_ "embed"
 	"fmt"
 	web "github.com/nulang-org/nulang-web/adapters/go"
 	"net/http"
 	"strings"
 )
+
+//go:embed static/htmx.js
+var htmxJS []byte
+
+//go:embed static/syntyr.css
+var syntyrCSS []byte
 
 type Listing struct {
 	Title string
@@ -15,16 +22,26 @@ type Listing struct {
 type result struct{ Title, Price string }
 
 func New(fixtures []Listing) http.Handler {
+	assets := web.NewAssets()
+	js, err := assets.Add("htmx.js", htmxJS)
+	if err != nil {
+		panic(err)
+	}
+	css, err := assets.Add("syntyr.css", syntyrCSS)
+	if err != nil {
+		panic(err)
+	}
 	items := append([]Listing(nil), fixtures...)
 	component, err := web.ParseComponent[[]result]("results", `<section id="results">{{range .}}<article><h2>{{.Title}}</h2><p>R$ {{.Price}}</p></article>{{else}}<p>No results</p>{{end}}</section>`)
 	if err != nil {
 		panic(err)
 	}
-	layout, err := web.ParseComponent[web.LayoutData]("page", `<!DOCTYPE html><html lang="en"><head><title>Hard Find pilot</title></head><body><main><form action="/search" method="get" hx-get="/search" hx-target="#results" hx-swap="outerHTML"><label>Search <input name="q" maxlength="100"></label><button>Search</button></form>{{.Body}}</main></body></html>`)
+	layout, err := web.ParseComponent[web.LayoutData]("page", `<!DOCTYPE html><html lang="en"><head><title>Hard Find pilot</title><meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"includeIndicatorStyles":false}'><link rel="stylesheet" href="`+css+`"><script defer src="`+js+`"></script></head><body class="syn-root"><main><form action="/search" method="get" hx-get="/search" hx-target="#results" hx-swap="outerHTML"><label>Search <input name="q" maxlength="100"></label><button>Search</button></form>{{.Body}}</main></body></html>`)
 	if err != nil {
 		panic(err)
 	}
 	mux := http.NewServeMux()
+	mux.Handle("/assets/", assets)
 	mux.HandleFunc("GET /search", func(w http.ResponseWriter, r *http.Request) {
 		q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
 		if len(q) > 100 {
