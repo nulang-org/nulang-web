@@ -1,0 +1,1 @@
+HTMX 2.0.8 (0BSD), npm tarball integrity verified; Syntyr core CSS (MIT), pinned commit b11ac6dfd03b156c463fbcb217f5fb892e347e83.

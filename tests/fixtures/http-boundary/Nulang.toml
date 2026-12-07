@@ -1,0 +1,8 @@
+[package]
+name = "http-fixture"
+version = "0.1.0"
+entry = "src/main.nula"
+[web]
+port = 18080
+static_dir = "static"
+output_dir = "dist"
