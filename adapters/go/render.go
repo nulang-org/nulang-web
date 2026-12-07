@@ -12,9 +12,14 @@ func Render(w http.ResponseWriter, r *http.Request, status int, page, fragment f
 	h.Set("Cache-Control", "private, no-store")
 	h.Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
-	if r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true" {
+	if IsFragment(r) {
 		fragment(w)
 		return
 	}
 	page(w)
+}
+
+// IsFragment reports whether a request needs only the fragment representation.
+func IsFragment(r *http.Request) bool {
+	return r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true"
 }

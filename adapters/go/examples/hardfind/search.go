@@ -45,6 +45,10 @@ func New(fixtures []Listing) http.Handler {
 			http.Error(w, "Render failed", 500)
 			return
 		}
+		if web.IsFragment(r) {
+			web.Render(w, r, 200, nil, func(w http.ResponseWriter) { fmt.Fprint(w, fragment) })
+			return
+		}
 		page, e := layout.HTML(web.LayoutData{Body: fragment})
 		if e != nil {
 			http.Error(w, "Render failed", 500)
