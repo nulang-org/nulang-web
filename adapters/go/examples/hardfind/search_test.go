@@ -19,3 +19,23 @@ func TestSearch(t *testing.T) {
 		}
 	}
 }
+
+func BenchmarkSearch(b *testing.B) {
+	h := New([]Listing{{Title: "ThinkPad", Price: 12345}, {Title: "Other", Price: 100}})
+	for _, mode := range []string{"page", "fragment"} {
+		b.Run(mode, func(b *testing.B) {
+			b.ReportAllocs()
+			for i := 0; i < b.N; i++ {
+				r := httptest.NewRequest("GET", "/search?q=thinkpad", nil)
+				if mode == "fragment" {
+					r.Header.Set("HX-Request", "true")
+				}
+				w := httptest.NewRecorder()
+				h.ServeHTTP(w, r)
+				if w.Code != 200 {
+					b.Fatal(w.Code)
+				}
+			}
+		})
+	}
+}
